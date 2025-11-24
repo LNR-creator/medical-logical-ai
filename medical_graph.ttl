@@ -1,0 +1,60 @@
+@prefix ex: <http://example.org/medical#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Classes
+ex:Disease a rdfs:Class .
+ex:Symptom a rdfs:Class .
+ex:Patient a rdfs:Class .
+
+# Properties
+ex:hasSymptom a rdf:Property ;
+    rdfs:domain ex:Patient ;
+    rdfs:range ex:Symptom .
+
+ex:diseaseHasSymptom a rdf:Property ;
+    rdfs:domain ex:Disease ;
+    rdfs:range ex:Symptom .
+
+# Diseases
+ex:Flu a ex:Disease .
+ex:Covid a ex:Disease .
+ex:Allergy a ex:Disease .
+ex:Cold a ex:Disease .
+ex:Migraine a ex:Disease .
+
+# Symptoms
+ex:Fever a ex:Symptom .
+ex:Cough a ex:Symptom .
+ex:Sneezing a ex:Symptom .
+ex:Tiredness a ex:Symptom .
+ex:Headache a ex:Symptom .
+ex:RunnyNose a ex:Symptom .
+ex:BodyPain a ex:Symptom .
+ex:SoreThroat a ex:Symptom .
+
+# Disease → Symptom relationships
+
+# Flu
+ex:Flu ex:diseaseHasSymptom ex:Fever .
+ex:Flu ex:diseaseHasSymptom ex:Cough .
+ex:Flu ex:diseaseHasSymptom ex:BodyPain .
+
+# Covid
+ex:Covid ex:diseaseHasSymptom ex:Fever .
+ex:Covid ex:diseaseHasSymptom ex:Cough .
+ex:Covid ex:diseaseHasSymptom ex:Tiredness .
+ex:Covid ex:diseaseHasSymptom ex:BodyPain .
+
+# Allergy
+ex:Allergy ex:diseaseHasSymptom ex:Sneezing .
+ex:Allergy ex:diseaseHasSymptom ex:RunnyNose .
+
+# Common Cold
+ex:Cold ex:diseaseHasSymptom ex:Cough .
+ex:Cold ex:diseaseHasSymptom ex:RunnyNose .
+ex:Cold ex:diseaseHasSymptom ex:SoreThroat .
+
+# Migraine
+ex:Migraine ex:diseaseHasSymptom ex:Headache .
+ex:Migraine ex:diseaseHasSymptom ex:Tiredness .
